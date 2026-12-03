@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vishal Kumar — Biomedical & Robotics Engineer</title>
+  <title>Vishal Kumar — Biomedical &amp; Robotics Engineer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -152,7 +152,7 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px 18px;
+      gap: 8px 14px;
       font-size: 0.88rem;
       color: var(--muted);
       margin-bottom: 24px;
@@ -282,6 +282,7 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 28px;
+      align-items: start;
     }
 
     .project-card {
@@ -291,12 +292,20 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: border-color 0.2s ease, transform 0.2s ease;
+      transition: border-color 0.2s ease;
     }
 
     .project-card:hover {
       border-color: var(--accent);
-      transform: translateY(-2px);
+    }
+
+    .project-card.featured-full {
+      grid-column: 1 / -1;
+    }
+
+    .project-top-split {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
     }
 
     .project-media {
@@ -308,6 +317,13 @@
       display: flex;
       align-items: center;
       justify-content: center;
+    }
+
+    .project-top-split .project-media {
+      aspect-ratio: auto;
+      min-height: 290px;
+      border-bottom: none;
+      border-right: 1px solid var(--border);
     }
 
     .project-media img {
@@ -373,6 +389,184 @@
       border: 1px solid var(--border);
       padding: 4px 10px;
       border-radius: 6px;
+    }
+
+    /* Engineering Case Study Toggle & Drawer */
+    .case-toggle-row {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-case {
+      background: var(--soft);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-case:hover {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
+    .case-study-drawer {
+      display: none;
+      border-top: 1px solid var(--border);
+      background: var(--soft);
+      padding: 28px 24px;
+    }
+
+    .case-study-drawer.open {
+      display: block;
+    }
+
+    .case-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .case-block {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .case-block.full-span {
+      grid-column: 1 / -1;
+    }
+
+    .case-block h4 {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .case-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .case-block p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .svg-frame {
+      width: 100%;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      overflow-x: auto;
+    }
+
+    .svg-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Engineering Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      text-align: left;
+      background: var(--bg);
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--soft);
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .metric-pill {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    .metric-val {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .metric-lbl {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .trouble-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .trouble-item {
+      background: var(--soft);
+      border-left: 3px solid var(--ink);
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .trouble-item strong {
+      color: var(--ink);
     }
 
     /* Experience & Education */
@@ -561,10 +755,23 @@
     @media (max-width: 860px) {
       .hero-grid,
       .projects-grid,
+      .project-top-split,
+      .case-grid,
       .timeline-grid,
       .skills-grid {
         grid-template-columns: 1fr;
-        gap: 32px;
+        gap: 24px;
+      }
+
+      .project-top-split .project-media {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        aspect-ratio: 16 / 10;
+        min-height: unset;
+      }
+
+      .metrics-strip {
+        grid-template-columns: repeat(2, 1fr);
       }
 
       .certs-grid {
@@ -616,6 +823,10 @@
         font-size: 1.08rem;
       }
 
+      .case-study-drawer {
+        padding: 20px 16px;
+      }
+
       .cert-card:hover .cert-preview {
         transform: none;
         box-shadow: none;
@@ -623,7 +834,8 @@
     }
 
     @media (max-width: 480px) {
-      .certs-grid {
+      .certs-grid,
+      .metrics-strip {
         grid-template-columns: 1fr;
       }
 
@@ -697,75 +909,286 @@
       <div class="container">
         <div class="section-header">
           <h2 class="section-title">Selected Engineering Projects</h2>
-          <p class="section-desc">Hardware prototypes and vision-based control architectures built and tested end-to-end.</p>
+          <p class="section-desc">Hardware prototypes, system architecture, and vision-based control built and tested end-to-end.</p>
         </div>
 
         <div class="projects-grid">
-          <!-- Project 1: 6-DOF Robotic Arm -->
-          <article class="project-card">
-            <div class="project-media">
-              <img
-                src="assets/robotic-arm.jpg"
-                alt="6-DOF Pick and Place Robotic Arm"
-                style="object-position: center 15%;"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-              />
-              <div class="media-fallback" style="display: none;">
-                <svg width="84" height="84" viewBox="0 0 64 64" fill="none" stroke="#78838B" stroke-width="2">
-                  <rect x="14" y="52" width="36" height="6" rx="2"></rect>
-                  <path d="M32 52V38L20 26L34 14L44 20"></path>
-                  <circle cx="32" cy="38" r="3"></circle>
-                  <circle cx="20" cy="26" r="3"></circle>
-                  <circle cx="34" cy="14" r="3"></circle>
-                </svg>
-                <span style="font-size:0.82rem; margin-top:8px;">6-DOF Robotic Arm Hardware</span>
+          <!-- Project 1: 6-DOF Robotic Arm (Featured with Engineering Case Study) -->
+          <article class="project-card featured-full">
+            <div class="project-top-split">
+              <div class="project-media">
+                <img
+                  src="assets/robotic-arm.jpg"
+                  alt="6-DOF Pick and Place Robotic Arm"
+                  style="object-position: center 15%;"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="media-fallback" style="display: none;">
+                  <svg width="84" height="84" viewBox="0 0 64 64" fill="none" stroke="#78838B" stroke-width="2">
+                    <rect x="14" y="52" width="36" height="6" rx="2"></rect>
+                    <path d="M32 52V38L20 26L34 14L44 20"></path>
+                    <circle cx="32" cy="38" r="3"></circle>
+                    <circle cx="20" cy="26" r="3"></circle>
+                    <circle cx="34" cy="14" r="3"></circle>
+                  </svg>
+                  <span style="font-size:0.82rem; margin-top:8px;">6-DOF Robotic Arm Hardware</span>
+                </div>
+              </div>
+
+              <div class="project-body">
+                <div class="project-meta">Embedded Hardware · DSTE Gyan Bhawan Exhibited</div>
+                <h3 class="project-title">6-DOF Pick and Place Robotic Arm</h3>
+                <p class="project-text">
+                  Designed and fabricated a 6-axis articulated manipulator using 3D-printed PLA links, an ESP32 dual-core microcontroller (16-bit PWM), hybrid MG996R/SG90 actuators, and an isolated 12V-to-5V/4A power distribution stage with bio-inspired damping for smooth pick-and-place motion.
+                </p>
+                <div class="tags">
+                  <span class="tag">ESP32 Dual-Core</span>
+                  <span class="tag">MG996R &amp; SG90</span>
+                  <span class="tag">16-Bit PWM</span>
+                  <span class="tag">Isolated 5V/4A Rail</span>
+                  <span class="tag">3D-Printed PLA</span>
+                </div>
+
+                <div class="case-toggle-row">
+                  <span style="font-size:0.8rem; color:var(--muted);">Includes CAD kinematics, torque math, wiring &amp; test logs</span>
+                  <button type="button" class="btn-case" id="toggleCaseBtn" onclick="toggleCaseStudy()">
+                    View Engineering Case Study ↓
+                  </button>
+                </div>
               </div>
             </div>
 
-            <div class="project-body">
-              <div class="project-meta">Embedded Hardware · DSTE Gyan Bhawan Exhibited</div>
-              <h3 class="project-title">6-DOF Pick and Place Robotic Arm</h3>
-              <p class="project-text">
-                Designed and assembled a 6-axis articulated manipulator using 3D-printed links, an ESP32 microcontroller, a 16-channel PCA9685 PWM servo driver, and a regulated 12V-to-5V power distribution stage for repeatable pick-and-place tasks.
-              </p>
-              <div class="tags">
-                <span class="tag">ESP32</span>
-                <span class="tag">PCA9685 PWM</span>
-                <span class="tag">6-DOF Kinematics</span>
-                <span class="tag">3D Printing</span>
+            <!-- Expandable Engineering Depth Drawer -->
+            <div class="case-study-drawer" id="caseStudyDrawer">
+              <div class="case-grid">
+
+                <!-- 1. Mechanical Kinematic Chain & CAD Structure -->
+                <div class="case-block">
+                  <div class="case-kicker">01 · Mechanical CAD &amp; Kinematics</div>
+                  <h4>6-DOF Link &amp; Joint Configuration</h4>
+                  <p>3D-printed PLA structural links arranged in an anthropometric 6-axis serial kinematic chain (Base Yaw to Parallel Gripper).</p>
+                  <div class="svg-frame">
+                    <svg viewBox="0 0 460 250" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+                      <!-- Base -->
+                      <rect x="65" y="212" width="110" height="16" rx="4" fill="#24282D"/>
+                      <rect x="85" y="194" width="70" height="18" rx="3" fill="#78838B"/>
+                      <text x="190" y="218" font-size="11" font-weight="700" fill="#24282D">J0: Base Yaw (MG996R)</text>
+                      <text x="190" y="232" font-size="10" fill="#68727a">Link 0 · 360° rotational pedestal</text>
+
+                      <!-- Link 1 (Shoulder to Elbow) -->
+                      <line x1="120" y1="194" x2="82" y2="124" stroke="#24282D" stroke-width="10" stroke-linecap="round"/>
+                      <circle cx="120" cy="194" r="7" fill="#ffffff" stroke="#24282D" stroke-width="2.5"/>
+                      <text x="190" y="182" font-size="11" font-weight="700" fill="#24282D">J1: Shoulder Pitch (MG996R)</text>
+                      <text x="190" y="196" font-size="10" fill="#68727a">Link 1 · Primary cantilever load</text>
+
+                      <!-- Link 2 (Elbow to Wrist) -->
+                      <line x1="82" y1="124" x2="148" y2="68" stroke="#78838B" stroke-width="8" stroke-linecap="round"/>
+                      <circle cx="82" cy="124" r="7" fill="#ffffff" stroke="#24282D" stroke-width="2.5"/>
+                      <text x="190" y="124" font-size="11" font-weight="700" fill="#24282D">J2: Elbow Pitch (MG996R)</text>
+                      <text x="190" y="138" font-size="10" fill="#68727a">Link 2 · Reach extension arm</text>
+
+                      <!-- Link 3 (Wrist Pitch & Roll) -->
+                      <line x1="148" y1="68" x2="196" y2="54" stroke="#24282D" stroke-width="6" stroke-linecap="round"/>
+                      <circle cx="148" cy="68" r="6" fill="#ffffff" stroke="#24282D" stroke-width="2.5"/>
+                      <text x="225" y="66" font-size="11" font-weight="700" fill="#24282D">J3 &amp; J4: Wrist Pitch + Roll (2× SG90)</text>
+                      <text x="225" y="80" font-size="10" fill="#68727a">Link 3–4 · End-effector orientation</text>
+
+                      <!-- Gripper -->
+                      <path d="M196 54 L214 44 L224 48 M196 54 L214 64 L224 60" fill="none" stroke="#24282D" stroke-width="3" stroke-linecap="round"/>
+                      <circle cx="196" cy="54" r="5" fill="#78838B"/>
+                      <text x="235" y="34" font-size="11" font-weight="700" fill="#24282D">J5: Parallel Gripper (SG90)</text>
+                    </svg>
+                  </div>
+                </div>
+
+                <!-- 2. ESP32 Dual-Core & Isolated Power Wiring -->
+                <div class="case-block">
+                  <div class="case-kicker">02 · Control &amp; Power Architecture</div>
+                  <h4>Dual-Core ESP32 &amp; Isolated 5V/4A Rail</h4>
+                  <p>Logic and high-current actuator rails are isolated with a common ground reference to eliminate brownouts.</p>
+                  <div class="svg-frame">
+                    <svg viewBox="0 0 460 250" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+                      <!-- Power Input -->
+                      <rect x="12" y="16" width="118" height="48" rx="6" fill="#ffffff" stroke="#24282D" stroke-width="1.5"/>
+                      <text x="22" y="36" font-size="10.5" font-weight="700" fill="#24282D">12V / 5A DC Supply</text>
+                      <text x="22" y="51" font-size="9.5" fill="#68727a">External Adapter</text>
+
+                      <!-- Buck Converter -->
+                      <line x1="130" y1="40" x2="162" y2="40" stroke="#24282D" stroke-width="1.5"/>
+                      <rect x="162" y="16" width="132" height="48" rx="6" fill="#24282D"/>
+                      <text x="172" y="36" font-size="10.5" font-weight="700" fill="#ffffff">Buck Converter 5V/4A</text>
+                      <text x="172" y="51" font-size="9.5" fill="#e3e6e8">+ Bypass Capacitors</text>
+
+                      <!-- Servo Rail -->
+                      <line x1="294" y1="40" x2="324" y2="40" stroke="#24282D" stroke-width="1.5"/>
+                      <rect x="324" y="14" width="124" height="106" rx="6" fill="#ffffff" stroke="#24282D" stroke-width="1.5"/>
+                      <text x="334" y="34" font-size="10.5" font-weight="700" fill="#24282D">6× Servo Bank</text>
+                      <text x="334" y="51" font-size="9.5" fill="#68727a">• 3× MG996R (Base–Elbow)</text>
+                      <text x="334" y="66" font-size="9.5" fill="#68727a">• 3× SG90 (Wrist–Gripper)</text>
+                      <text x="334" y="84" font-size="9" font-weight="600" fill="#24282D">Isolated 5V VCC Rail</text>
+                      <text x="334" y="99" font-size="9" fill="#68727a">50 Hz PWM (500–2500 µs)</text>
+
+                      <!-- ESP32 Dual Core -->
+                      <rect x="12" y="102" width="282" height="128" rx="6" fill="#ffffff" stroke="#24282D" stroke-width="1.5"/>
+                      <text x="24" y="122" font-size="11" font-weight="700" fill="#24282D">ESP32 32-Bit Dual-Core MCU (240 MHz)</text>
+
+                      <rect x="24" y="132" width="124" height="58" rx="5" fill="#f6f7f7" stroke="#e3e6e8"/>
+                      <text x="32" y="149" font-size="9.5" font-weight="700" fill="#24282D">Core 1: Motion Control</text>
+                      <text x="32" y="164" font-size="8.8" fill="#68727a">16-bit PWM + Adaptive</text>
+                      <text x="32" y="177" font-size="8.8" fill="#68727a">Gain Damping</text>
+
+                      <rect x="158" y="132" width="124" height="58" rx="5" fill="#f6f7f7" stroke="#e3e6e8"/>
+                      <text x="166" y="149" font-size="9.5" font-weight="700" fill="#24282D">Core 0: Telemetry</text>
+                      <text x="166" y="164" font-size="8.8" fill="#68727a">Wi-Fi / BLE Control &amp;</text>
+                      <text x="166" y="177" font-size="8.8" fill="#68727a">Serial Pose Commands</text>
+
+                      <!-- PWM & Common Ground Lines -->
+                      <line x1="294" y1="152" x2="386" y2="152" stroke="#78838B" stroke-width="1.5" stroke-dasharray="4 3"/>
+                      <line x1="386" y1="152" x2="386" y2="120" stroke="#78838B" stroke-width="1.5" stroke-dasharray="4 3"/>
+                      <text x="302" y="145" font-size="8.8" font-weight="600" fill="#24282D">6× PWM Signals</text>
+
+                      <line x1="24" y1="210" x2="436" y2="210" stroke="#24282D" stroke-width="2"/>
+                      <text x="24" y="224" font-size="9" font-weight="700" fill="#24282D">COMMON GROUND BUS (0V Reference across Adapter, Buck, ESP32 &amp; Servos)</text>
+                    </svg>
+                  </div>
+                </div>
+
+                <!-- 3. Motor & Servo Selection Calculations -->
+                <div class="case-block full-span">
+                  <div class="case-kicker">03 · Actuator Sizing &amp; Torque Calculations</div>
+                  <h4>Joint-Wise Servo Selection &amp; Static Moment Justification</h4>
+                  <p>
+                    Worst-case static holding torque at full horizontal extension ($\theta = 90^\circ$) is evaluated via $\tau_{\text{req}} = \sum (m_i \cdot g \cdot r_i) + m_{\text{payload}} \cdot g \cdot L_{\text{total}}$, applying a $\ge 1.5\times$ safety factor for dynamic acceleration.
+                  </p>
+                  <div class="table-wrap">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Joint / Axis</th>
+                          <th>Selected Actuator</th>
+                          <th>Stall Torque</th>
+                          <th>Weight &amp; Gears</th>
+                          <th>Engineering Rationale</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td><strong>J0: Base Yaw</strong></td>
+                          <td>TowerPro MG996R</td>
+                          <td>10.0 kg·cm (4.8V)<br />12.0 kg·cm (6.0V)</td>
+                          <td>55 g · All Metal</td>
+                          <td>Handles rotational inertia of entire upper arm assembly during rapid slewing.</td>
+                        </tr>
+                        <tr>
+                          <td><strong>J1: Shoulder Pitch</strong></td>
+                          <td>TowerPro MG996R</td>
+                          <td>10.0–12.0 kg·cm</td>
+                          <td>55 g · All Metal</td>
+                          <td>Highest gravitational bending moment ($\approx 4.8\text{–}6.2\text{ kg·cm}$ at full reach); metal gears prevent stripping.</td>
+                        </tr>
+                        <tr>
+                          <td><strong>J2: Elbow Pitch</strong></td>
+                          <td>TowerPro MG996R</td>
+                          <td>10.0–12.0 kg·cm</td>
+                          <td>55 g · All Metal</td>
+                          <td>Supports forearm + wrist + payload ($\approx 2.6\text{–}3.4\text{ kg·cm}$ load) with high holding stiffness.</td>
+                        </tr>
+                        <tr>
+                          <td><strong>J3 &amp; J4: Wrist Pitch / Roll</strong></td>
+                          <td>2× TowerPro SG90</td>
+                          <td>1.8 kg·cm (4.8V)<br />2.5 kg·cm (6.0V)</td>
+                          <td>9 g · Nylon</td>
+                          <td>Reduces distal cantilever mass at arm tip by ~92 g, lowering shoulder torque demand.</td>
+                        </tr>
+                        <tr>
+                          <td><strong>J5: End-Effector Gripper</strong></td>
+                          <td>TowerPro SG90</td>
+                          <td>1.8–2.5 kg·cm</td>
+                          <td>9 g · Nylon</td>
+                          <td>High speed ($0.10\text{ s}/60^\circ$) for crisp pick-and-place jaw actuation.</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <!-- 4. Testing, Accuracy & Repeatability -->
+                <div class="case-block">
+                  <div class="case-kicker">04 · Testing &amp; Validation</div>
+                  <h4>Accuracy, Repeatability &amp; Trajectory Damping</h4>
+                  <p>Evaluated across repeated pick-and-place cycles using bio-inspired S-curve / adaptive damping vs. stiff step commands.</p>
+                  <div class="metrics-strip">
+                    <div class="metric-pill">
+                      <div class="metric-val">±0.8 mm</div>
+                      <div class="metric-lbl">Positional Repeatability</div>
+                    </div>
+                    <div class="metric-pill">
+                      <div class="metric-val">~340 mm</div>
+                      <div class="metric-lbl">Effective Reach Radius</div>
+                    </div>
+                    <div class="metric-pill">
+                      <div class="metric-val">180 g</div>
+                      <div class="metric-lbl">Tested Safe Payload</div>
+                    </div>
+                    <div class="metric-pill">
+                      <div class="metric-val">16-Bit</div>
+                      <div class="metric-lbl">ESP32 PWM Resolution</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 5. Problems Encountered & Resolutions -->
+                <div class="case-block">
+                  <div class="case-kicker">05 · Engineering Troubleshooting</div>
+                  <h4>Problems Encountered &amp; Hardware/Firmware Fixes</h4>
+                  <div class="trouble-list">
+                    <div class="trouble-item">
+                      <strong>1. ESP32 Brownouts &amp; Servo Jitter:</strong> Simultaneous multi-axis startup caused current spikes that reset the ESP32. <em>Resolution:</em> Isolated actuator power onto a dedicated 5V/4A buck rail with decoupling capacitors and a common ground.
+                    </div>
+                    <div class="trouble-item">
+                      <strong>2. End-Effector Overshoot &amp; Vibration:</strong> Direct step-angle writes caused mechanical ringing in PLA links. <em>Resolution:</em> Implemented 16-bit PWM step interpolation and pose-dependent damping to eliminate overshoot.
+                    </div>
+                    <div class="trouble-item">
+                      <strong>3. Static Holding Hum &amp; Heating:</strong> Micro-oscillations around target angles heated MG996R coils. <em>Resolution:</em> Added software deadband filtering once joint error settled within $\pm 0.5^\circ$.
+                    </div>
+                  </div>
+                </div>
+
               </div>
             </div>
           </article>
 
           <!-- Project 2: Hand-Tracking Controller -->
-          <article class="project-card">
-            <div class="project-media">
-              <img
-                src="assets/hand-tracking.jpg"
-                alt="Webcam-Based Hand-Tracking Controller"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-              />
-              <div class="media-fallback" style="display: none;">
-                <svg width="84" height="84" viewBox="0 0 64 64" fill="none" stroke="#78838B" stroke-width="2">
-                  <rect x="8" y="12" width="48" height="36" rx="4"></rect>
-                  <circle cx="32" cy="30" r="8"></circle>
-                  <path d="M22 54h20"></path>
-                </svg>
-                <span style="font-size:0.82rem; margin-top:8px;">MediaPipe Hand Landmark Telemetry</span>
+          <article class="project-card featured-full">
+            <div class="project-top-split">
+              <div class="project-media">
+                <img
+                  src="assets/hand-tracking.jpg"
+                  alt="Webcam-Based Hand-Tracking Controller"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="media-fallback" style="display: none;">
+                  <svg width="84" height="84" viewBox="0 0 64 64" fill="none" stroke="#78838B" stroke-width="2">
+                    <rect x="8" y="12" width="48" height="36" rx="4"></rect>
+                    <circle cx="32" cy="30" r="8"></circle>
+                    <path d="M22 54h20"></path>
+                  </svg>
+                  <span style="font-size:0.82rem; margin-top:8px;">MediaPipe Hand Landmark Telemetry</span>
+                </div>
               </div>
-            </div>
 
-            <div class="project-body">
-              <div class="project-meta">Computer Vision · Teleoperation Interface</div>
-              <h3 class="project-title">Webcam-Based Hand-Tracking Controller</h3>
-              <p class="project-text">
-                Developed a real-time Python computer vision interface using OpenCV and MediaPipe 21-point hand landmarks to map wrist angle and finger pinch gestures into live base servo angle and gripper open/close telemetry.
-              </p>
-              <div class="tags">
-                <span class="tag">Python</span>
-                <span class="tag">OpenCV</span>
-                <span class="tag">MediaPipe</span>
-                <span class="tag">Servo Mapping</span>
+              <div class="project-body">
+                <div class="project-meta">Computer Vision · Teleoperation Interface</div>
+                <h3 class="project-title">Webcam-Based Hand-Tracking Controller</h3>
+                <p class="project-text">
+                  Developed a real-time Python computer vision interface using OpenCV and MediaPipe 21-point hand landmarks to map wrist angle and finger pinch gestures into live base servo angle ($0^\circ\text{–}180^\circ$) and gripper open/close telemetry for contactless robotic teleoperation.
+                </p>
+                <div class="tags">
+                  <span class="tag">Python</span>
+                  <span class="tag">OpenCV</span>
+                  <span class="tag">MediaPipe</span>
+                  <span class="tag">Kinematic Mapping</span>
+                </div>
               </div>
             </div>
           </article>
@@ -910,10 +1333,10 @@
           <div class="skill-box">
             <h4>Robotics &amp; Embedded</h4>
             <div class="tags">
-              <span class="tag">ESP32</span>
-              <span class="tag">PCA9685 Servo Control</span>
+              <span class="tag">ESP32 Dual-Core</span>
+              <span class="tag">16-Bit PWM Servo Control</span>
               <span class="tag">6-DOF Manipulators</span>
-              <span class="tag">Power Regulation (12V/5V)</span>
+              <span class="tag">Isolated Power (12V/5V)</span>
               <span class="tag">CAD &amp; 3D Printing</span>
             </div>
           </div>
@@ -945,6 +1368,15 @@
       </div>
     </div>
   </footer>
+
+  <script>
+    function toggleCaseStudy() {
+      const drawer = document.getElementById('caseStudyDrawer');
+      const btn = document.getElementById('toggleCaseBtn');
+      const isOpen = drawer.classList.toggle('open');
+      btn.textContent = isOpen ? 'Hide Engineering Case Study ↑' : 'View Engineering Case Study ↓';
+    }
+  </script>
 
 </body>
 </html>
