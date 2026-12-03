@@ -623,6 +623,7 @@
       border-radius: 10px;
       padding: 16px;
       position: relative;
+      cursor: pointer;
       transition: border-color 0.2s ease;
     }
 
@@ -753,6 +754,32 @@
 
     .footer-links a:hover {
       text-decoration: underline;
+    }
+
+    /* Mobile Tap Lightbox Modal */
+    .cert-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(36, 40, 45, 0.85);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+
+    .cert-modal.open {
+      display: flex;
+    }
+
+    .cert-modal img {
+      max-width: 100%;
+      max-height: 88vh;
+      border-radius: 8px;
+      background: #ffffff;
+      padding: 6px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
     }
 
     /* Responsive */
@@ -1239,7 +1266,7 @@
       <div class="container">
         <div class="section-header">
           <h2 class="section-title">Certifications &amp; Recognition</h2>
-          <p class="section-desc">Hover over any credential card to magnify and inspect.</p>
+          <p class="section-desc">Hover or tap any credential card to magnify and inspect.</p>
         </div>
 
         <div class="certs-grid">
@@ -1394,6 +1421,11 @@
     </div>
   </footer>
 
+  <!-- Certificate Tap Lightbox Modal -->
+  <div class="cert-modal" id="certModal" onclick="this.classList.remove('open')">
+    <img id="certModalImg" src="" alt="Certificate Full Preview" />
+  </div>
+
   <script>
     function toggleCaseStudy() {
       const drawer = document.getElementById('caseStudyDrawer');
@@ -1401,6 +1433,16 @@
       const isOpen = drawer.classList.toggle('open');
       btn.textContent = isOpen ? 'Hide Engineering Case Study ↑' : 'View Engineering Case Study ↓';
     }
+
+    document.querySelectorAll('.cert-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const img = card.querySelector('img');
+        if (img && img.src && img.style.display !== 'none') {
+          document.getElementById('certModalImg').src = img.src;
+          document.getElementById('certModal').classList.add('open');
+        }
+      });
+    });
   </script>
 
 </body>
