@@ -611,7 +611,7 @@
     /* Certificates with Hover Magnification */
     .certs-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 18px;
     }
 
@@ -645,7 +645,7 @@
     }
 
     .cert-card:hover .cert-preview {
-      transform: scale(1.55);
+      transform: scale(1.45);
       box-shadow: 0 18px 36px rgba(36, 40, 45, 0.16);
       background: #ffffff;
     }
@@ -1058,7 +1058,7 @@
                   <div class="case-kicker">03 · Actuator Sizing &amp; Torque Calculations</div>
                   <h4>Joint-Wise Servo Selection &amp; Static Moment Justification</h4>
                   <p>
-                    Worst-case static holding torque at full horizontal extension ($\theta = 90^\circ$) is evaluated via $\tau_{\text{req}} = \sum (m_i \cdot g \cdot r_i) + m_{\text{payload}} \cdot g \cdot L_{\text{total}}$, applying a $\ge 1.5\times$ safety factor for dynamic acceleration.
+                    Worst-case static holding torque at full horizontal extension (θ = 90°) is evaluated via τ_req = Σ(m_i · g · r_i) + m_payload · g · L_total, applying a ≥ 1.5× safety factor for dynamic acceleration.
                   </p>
                   <div class="table-wrap">
                     <table>
@@ -1084,14 +1084,14 @@
                           <td>TowerPro MG996R</td>
                           <td>10.0–12.0 kg·cm</td>
                           <td>55 g · All Metal</td>
-                          <td>Highest gravitational bending moment ($\approx 4.8\text{–}6.2\text{ kg·cm}$ at full reach); metal gears prevent stripping.</td>
+                          <td>Highest gravitational bending moment (≈ 4.8–6.2 kg·cm at full reach); metal gears prevent stripping.</td>
                         </tr>
                         <tr>
                           <td><strong>J2: Elbow Pitch</strong></td>
                           <td>TowerPro MG996R</td>
                           <td>10.0–12.0 kg·cm</td>
                           <td>55 g · All Metal</td>
-                          <td>Supports forearm + wrist + payload ($\approx 2.6\text{–}3.4\text{ kg·cm}$ load) with high holding stiffness.</td>
+                          <td>Supports forearm + wrist + payload (≈ 2.6–3.4 kg·cm load) with high holding stiffness.</td>
                         </tr>
                         <tr>
                           <td><strong>J3 &amp; J4: Wrist Pitch / Roll</strong></td>
@@ -1105,7 +1105,7 @@
                           <td>TowerPro SG90</td>
                           <td>1.8–2.5 kg·cm</td>
                           <td>9 g · Nylon</td>
-                          <td>High speed ($0.10\text{ s}/60^\circ$) for crisp pick-and-place jaw actuation.</td>
+                          <td>High speed (0.10 s/60°) for crisp pick-and-place jaw actuation.</td>
                         </tr>
                       </tbody>
                     </table>
@@ -1149,7 +1149,7 @@
                       <strong>2. End-Effector Overshoot &amp; Vibration:</strong> Direct step-angle writes caused mechanical ringing in PLA links. <em>Resolution:</em> Implemented 16-bit PWM step interpolation and pose-dependent damping to eliminate overshoot.
                     </div>
                     <div class="trouble-item">
-                      <strong>3. Static Holding Hum &amp; Heating:</strong> Micro-oscillations around target angles heated MG996R coils. <em>Resolution:</em> Added software deadband filtering once joint error settled within $\pm 0.5^\circ$.
+                      <strong>3. Static Holding Hum &amp; Heating:</strong> Micro-oscillations around target angles heated MG996R coils. <em>Resolution:</em> Added software deadband filtering once joint error settled within ±0.5°.
                     </div>
                   </div>
                 </div>
@@ -1181,7 +1181,7 @@
                 <div class="project-meta">Computer Vision · Teleoperation Interface</div>
                 <h3 class="project-title">Webcam-Based Hand-Tracking Controller</h3>
                 <p class="project-text">
-                  Developed a real-time Python computer vision interface using OpenCV and MediaPipe 21-point hand landmarks to map wrist angle and finger pinch gestures into live base servo angle ($0^\circ\text{–}180^\circ$) and gripper open/close telemetry for contactless robotic teleoperation.
+                  Developed a real-time Python computer vision interface using OpenCV and MediaPipe 21-point hand landmarks to map wrist angle and finger pinch gestures into live base servo angle (0°–180°) and gripper open/close telemetry for contactless robotic teleoperation.
                 </p>
                 <div class="tags">
                   <span class="tag">Python</span>
@@ -1236,7 +1236,25 @@
         </div>
 
         <div class="certs-grid">
-          <!-- 1. NPTEL -->
+          <!-- 1. Jeevak Heart Hospital -->
+          <div class="cert-card">
+            <div class="cert-preview">
+              <img
+                src="assets/jeevak-cert.jpg"
+                alt="Jeevak Heart Hospital Training Certificate"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="cert-fallback" style="display: none;">
+                <span class="cert-issuer">Jeevak Heart Hospital · Patna</span>
+                <span class="cert-doc-title">Biomedical &amp; Hospital Industrial Training</span>
+                <span class="cert-id">Clinical Equipment &amp; ICU Maintenance</span>
+              </div>
+            </div>
+            <div class="cert-label">Hospital Training Certificate</div>
+            <div class="cert-org">Jeevak Heart Hospital, Patna</div>
+          </div>
+
+          <!-- 2. NPTEL -->
           <div class="cert-card">
             <div class="cert-preview">
               <img
@@ -1254,7 +1272,7 @@
             <div class="cert-org">Verified Academic Credential</div>
           </div>
 
-          <!-- 2. DSTE -->
+          <!-- 3. DSTE -->
           <div class="cert-card">
             <div class="cert-preview">
               <img
@@ -1272,7 +1290,7 @@
             <div class="cert-org">Dept. of Science &amp; Tech</div>
           </div>
 
-          <!-- 3. Siemens -->
+          <!-- 4. Siemens -->
           <div class="cert-card">
             <div class="cert-preview">
               <img
@@ -1290,7 +1308,7 @@
             <div class="cert-org">Siemens Module</div>
           </div>
 
-          <!-- 4. IoT -->
+          <!-- 5. IoT -->
           <div class="cert-card">
             <div class="cert-preview">
               <img
